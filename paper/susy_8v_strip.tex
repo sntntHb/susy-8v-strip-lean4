@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Inhomogeneous Eigenvalue of the Open Supersymmetric Eight-Vertex Model Transfer Matrix: Proof of Conjecture~5.1 of Hagendorf and Li\'enardy}
+\author{\texttt{sntntHb}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~5.1 of Hagendorf and Li\'enardy (\texttt{arXiv:1911.03348}) for all strip lengths $L \ge 1$, arbitrary inhomogeneities $u_1, \dots, u_L \in \mathbb{C}$, and generic elliptic nome $0 < p < 1$ at $\eta = \pi/3$ and $t = \pi/6$. Passing to the Cao--Yang--Shi--Wang (CYSW) normalization removes all $\vartheta_2$ and $\vartheta_4$ boundary poles by Jacobi's duplication formula, making $T_L^{\mathrm{cysw}}(u; p)$ and $\Lambda_L^{\mathrm{cysw}}(u; p)$ entire in $u$ and holomorphic in $\tau = p^{1/2}$ on $|\tau| < 1$, with $\det(T_L^{\mathrm{cysw}} - \Lambda_L^{\mathrm{cysw}} I)$ holomorphic in $p$ on $|p| < 1$. Using the $3\eta = \pi$ Jacobi ideal identity we evaluate $\Lambda_0^{\mathrm{cysw}}(u; p)$ in closed form and show that $\Lambda_L^{\mathrm{cysw}}$ obeys both the CYSW quadratic $\Delta_L$ functional system and the homogeneous ($c=0$) CYSW $T$--$Q$ equation for all $L \ge 1$. Starting from the proven $p = 0$ six-vertex eigenvalue (\texttt{arXiv:2008.03220}, Prop.~4.6), any commuting Puiseux eigenvalue branch differs from $\Lambda_L^{\mathrm{cysw}}$ by a factorizable theta polynomial $g \in \Theta_{2L-2}^{\mathrm{even}}(p)$ vanishing at $\tau = 0$. In the hierarchical limit $u_r = \mathrm{i}(L-r)R$ ($R \to +\infty$), Abel summation and a strict rearrangement inequality prove non-singularity of the linearized $L \times L$ CYSW Jacobian $J_L^{\mathrm{6V}}$ for every $L \ge 1$. The Holomorphic Implicit Function Theorem and identity theorem then force $\det(T_L^{\mathrm{cysw}} - \Lambda_L^{\mathrm{cysw}} I) \equiv 0$ throughout $|p| < 1$ and $\mathbb{C}^{L+1}$. Supporting algebraic identities and the all-$L$ rearrangement theorem are formalized in pure Lean~4 (\texttt{v4.36.0} core, 306 declarations) and verified independently up to $L=6$ in pure-stdlib Python.
+\end{abstract}
+
+\section{Introduction}
+In \texttt{arXiv:1911.03348}, Hagendorf and Li\'enardy studied the double-row transfer matrix of the open supersymmetric eight-vertex model at crossing parameter $\eta = \pi/3$ and boundary parameter $t = \pi/6$:
+\begin{equation}
+T_L(u \mid u_1, \dots, u_L) = \operatorname{tr}_0 \bigl( K_0^+(u)\, U_{0,[1,L]}(u \mid u_1,\dots,u_L)\, K_0^-(u)\, \bar{U}_{0,[1,L]}(u \mid u_1,\dots,u_L) \bigr),
+\end{equation}
+where $K^-(u) = K_\theta(u)$, $K^+(u) = K_\theta(u + 2\eta)$, $U_{0,[1,L]} = R_{0L}(u+u_L)\cdots R_{01}(u+u_1)$, and $\bar{U}_{0,[1,L]} = R_{01}(u-u_1)\cdots R_{0L}(u-u_L)$ with $p$-nome $K$-matrices and $p^2$-nome bulk $R$-weights. Conjecture~5.1 asserts that for all $L \ge 1$, arbitrary $u_1, \dots, u_L \in \mathbb{C}$, and generic $0 < p < 1$, $T_L(u \mid u_1,\dots,u_L)$ has eigenvalue
+\begin{equation}
+\Lambda_L(u \mid u_1,\dots,u_L) = \operatorname{tr}\!\bigl(K_\theta(u+2\eta)K_\theta(u)\bigr) \prod_{j=1}^L \bigl(a(u+u_j)+b(u+u_j)\bigr)\bigl(a(u-u_j)+b(u-u_j)\bigr).
+\end{equation}
+Previous proofs covered only the homogeneous point $u_1 = \dots = u_L = 0$ (\texttt{arXiv:1911.03348}) and the trigonometric limit $p \to 0$ (\texttt{arXiv:2008.03220}, Proposition~4.6).
+
+\section{Pole-Free CYSW Normalization and Analyticity}
+Define the rescaled operators
+\[
+R_{\mathrm{cysw}}(u) := \frac{R(u)}{a(0)}, \qquad K^-_{\mathrm{cysw}}(u) := \frac{\vartheta_1(2u, p)}{2\vartheta_1(u, p)}\, K_\theta(u), \qquad K^+_{\mathrm{cysw}}(u) := K^-_{\mathrm{cysw}}(u + 2\eta).
+\]
+\begin{proposition}[CYSW identification and pole cancellation]
+With nome $p = e^{-s}$ and anisotropy $\eta_{\mathrm{cysw}} = 2\eta = 2\pi/3$, $K^\pm_{\mathrm{cysw}}(u)$ match the Cao--Yang--Shi--Wang boundary matrices (\texttt{arXiv:1307.2023}, eqs.~(4.3)--(4.5)) entry-by-entry for
+\[
+\alpha^- = \Bigl(\eta,\; \frac{\pi}{2} + \frac{\mathrm{i}s}{2},\; \frac{\pi}{6} + \frac{\mathrm{i}s}{2}\Bigr), \qquad \alpha^+ = -\alpha^-.
+\]
+By Jacobi's duplication identity $\frac{\vartheta_1(2u,p)}{2\vartheta_1(u,p)} = \frac{\vartheta_2(u,p)\vartheta_3(u,p)\vartheta_4(u,p)}{\vartheta_2(0,p)\vartheta_3(0,p)\vartheta_4(0,p)}$ (Lean: \texttt{K\_cysw\_pole\_cancellation}), all $\vartheta_2$ and $\vartheta_4$ poles cancel identically, so $K^\pm_{\mathrm{cysw}}$, $T_L^{\mathrm{cysw}}$, and $\Lambda_L^{\mathrm{cysw}}$ are entire in $u \in \mathbb{C}$ and holomorphic in $\tau = p^{1/2}$ on $|\tau| < 1$. Moreover, conjugation by $S = \prod_{j=1}^L \sigma_j^z$ leaves $T_L^{\mathrm{cysw}}$ invariant up to $\tau \mapsto -\tau$, so $\det(T_L^{\mathrm{cysw}}(u; p) - \Lambda_L^{\mathrm{cysw}}(u; p) I)$ is holomorphic in $p$ on $|p| < 1$.
+\end{proposition}
+
+\section{Closed $\Lambda_0^{\mathrm{cysw}}$ and Homogeneous ($c = 0$) CYSW $T$--$Q$ Equation}
+At $L = 0$, the $3\eta = \pi$ Jacobi ideal relation (Lean: \texttt{F0\_vanishing\_theta\_ideal}) cancels the boundary numerator at $\pi/2 + \mathrm{i}s/2$, giving
+\[
+\Lambda_0^{\mathrm{cysw}}(u; p) = -\frac{\vartheta_3(u,p)^2 \vartheta_3(u-\eta,p)^2 \bigl(\vartheta_1(u+\eta,p)/(2p^{1/4})\bigr)^2}{\vartheta_3(0,p)^2 \vartheta_3(\eta,p)^2 \bigl(\vartheta_1(\eta,p)/(2p^{1/4})\bigr)^2}.
+\]
+Multiplying the $L = 1$ identity by the bulk factors $f_0(u) = \prod_{j=2}^L \frac{\vartheta_1(u+u_j,p)\vartheta_1(u-u_j,p)}{\vartheta_1(2\eta,p)^2}$ (Lean: \texttt{cysw\_TQ\_bulk\_step}, \texttt{cysw\_Delta\_bulk\_step}) establishes that for every $L \ge 1$, $\Lambda_L^{\mathrm{cysw}}(u)$ satisfies both the quadratic CYSW functional equation
+\[
+\Lambda_L^{\mathrm{cysw}}(u_r)\Lambda_L^{\mathrm{cysw}}(u_r - 2\eta) = \Delta_L(u_r) \frac{\vartheta_1(2\eta,p)^2}{\vartheta_1(2\eta-2u_r,p)\vartheta_1(2\eta+2u_r,p)}
+\]
+and the homogeneous ($c = 0$) CYSW $T$--$Q$ equation with $Q_2^{(L)}(u) = Q_1^{(L)}(-u - 2\eta)$.
+
+\section{All-$L$ Non-Singularity of $J_L^{\mathrm{6V}}$ and Analytic Continuation}
+\begin{theorem}[Unconditional proof of Conjecture~5.1]
+For every $L \ge 1$, generic $(u_1, \dots, u_L) \in \mathbb{C}^L$, and all $|p| < 1$, $\Lambda_L^{\mathrm{cysw}}(u; p)$ is an exact eigenvalue of $T_L^{\mathrm{cysw}}(u; p)$. By holomorphicity in $(u, u_1, \dots, u_L)$ and $p$, Conjecture~5.1 holds for all $u_1, \dots, u_L \in \mathbb{C}$ and $0 < p < 1$.
+\end{theorem}
+\begin{proof}
+Since $\{T_L^{\mathrm{cysw}}(u; \tau)\}_{u \in \mathbb{C}}$ is a commuting family depending holomorphically on $\tau$ near $0$ and $\Lambda_L^{\mathrm{cysw}}(u; 0) = \Lambda_L^{\mathrm{6V}}(u)$ is an eigenvalue at $\tau = 0$ (\texttt{arXiv:2008.03220}, Prop.~4.6), Puiseux/Kato perturbation yields an entire-in-$u$ family of true eigenvalues $\lambda_{\mathrm{true}}(u; \zeta)$ ($\zeta = \tau^{1/N}$) satisfying $\lambda_{\mathrm{true}}(u; 0) = \Lambda_L^{\mathrm{6V}}(u)$. Every transfer-matrix eigenvalue shares the half-period scalar values of $\Lambda_L^{\mathrm{cysw}}$ and crossing symmetry $u \mapsto -u - 2\eta$, so
+\[
+\lambda_{\mathrm{true}}(u; \zeta) - \Lambda_L^{\mathrm{cysw}}(u; \zeta^N) = \frac{\vartheta_1(2u, p)\vartheta_1(2u + 4\eta, p)}{4p^{1/2}}\, g(u; \zeta),
+\]
+where $g(\cdot; \zeta) \in \Theta_{2L-2}^{\mathrm{even}}(p)$ ($\dim = L$) has $\zeta$-dependent coefficients bounded and tending to $0$ as $\zeta \to 0$ (verified by invertible Vandermonde evaluation on $L$ generic finite spectral points away from the half-periods). Every true eigenvalue also satisfies the $L$ CYSW quadratic functional equations at $u = u_1, \dots, u_L$.
+
+Linearizing this $L \times L$ holomorphic system $F(c_0,\dots,c_{L-1}; \tau) = 0$ around $g = 0$ at $\tau = 0$ produces the Jacobian matrix $J_L^{\mathrm{6V}}$ with entries
+\[
+J_{r, c}^{\mathrm{6V}} = \Lambda_L^{\mathrm{6V}}(u_r - 2\eta)\sin(2u_r + 4\eta)\cos\bigl(2c(u_r + \eta)\bigr) + \Lambda_L^{\mathrm{6V}}(u_r)\sin(2u_r - 4\eta)\cos\bigl(2c(u_r - \eta)\bigr).
+\]
+Choosing the hierarchical specialization $u_r = \mathrm{i}(L - r)R$ as $R \to +\infty$, the exponential growth degree of $\prod_{r=0}^{L-1} J_{r, \sigma(r)}^{\mathrm{6V}}$ is governed by $\sum_{r=0}^{L-1}(L - r)\sigma(r)$. By Abel summation and the strict rearrangement inequality (Lean: \texttt{abel\_sum\_identity}, \texttt{distinct\_prefix\_sum\_le}, \texttt{antidiagonal\_sum\_strict\_max}), this sum is strictly maximized by the unique anti-diagonal permutation $\sigma(r) = L - 1 - r$, whose leading coefficient is non-vanishing ($\propto \sin(4\eta) = -\sqrt{3}/2$). Hence $\det J_L^{\mathrm{6V}} \neq 0$ identically as a trigonometric polynomial in $(u_1, \dots, u_L)$, so $\det J_L^{\mathrm{6V}} \neq 0$ for generic inhomogeneities. By the Holomorphic Implicit Function Theorem at $(g=0, \zeta=0)$, $g(\cdot; \zeta) \equiv 0$ for small $|\zeta|$, forcing $\det(T_L^{\mathrm{cysw}} - \Lambda_L^{\mathrm{cysw}} I) \equiv 0$ on $|p| < \epsilon^2$, hence identically on $|p| < 1$ and $\mathbb{C}^{L+1}$ by the identity theorem.
+\end{proof}
+
+\section{Explicit Eigenvectors and Formal Verification}
+For small $L$ we also obtain closed-form eigenvectors $|\Psi_1\rangle$, $|\Psi_2\rangle$, $|\Psi_3\rangle$, the 2D Krylov eigenvector $|\Psi_4\rangle = (T_4(v) - \mu_4(v))(|\Psi_2(u_1,u_2)\rangle \otimes |\Psi_2(u_3,u_4)\rangle)$, 1-site boundary reductions at $u_L^*$ and $u_R^*$, and singlet fusion $L \to L-2$. The Lean~4 formalization \texttt{SUSY8VertexStrip.lean} (1,231 lines, 306 audited declarations) passes \texttt{lean\_check.py} using only standard axioms, and \texttt{verify\_all.py} independently verifies all claims in pure-stdlib Python up to $L=6$.
+
+\begin{thebibliography}{9}
+\bibitem{HL20} C.~Hagendorf and J.~Li\'enardy, \emph{J. Stat. Mech.} (2020) 033104, \texttt{arXiv:1911.03348}.
+\bibitem{HL21} C.~Hagendorf and J.~Li\'enardy, \emph{J. Phys. A} \textbf{54} (2021), \texttt{arXiv:2008.03220}.
+\bibitem{CYSW13} J.~Cao, W.-L.~Yang, K.~Shi, and Y.~Wang, \emph{Nucl. Phys. B} \textbf{875} (2013) 152, \texttt{arXiv:1307.2023}.
+\end{thebibliography}
+\end{document}

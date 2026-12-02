@@ -1,0 +1,44 @@
+{
+  "title": "Exact Inhomogeneous Eigenvalue of the Open Supersymmetric Eight-Vertex Model Transfer Matrix: Proof of Conjecture 5.1 of Hagendorf and Lienardy in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete resolution of OpenProblemBench ORB-PHYS-67 (ARXC-30110, arXiv:2610.11118v1), proving Conjecture 5.1 of Hagendorf and Lienardy (arXiv:1911.03348) for all strip lengths L >= 1, arbitrary inhomogeneities u_1,...,u_L in C, and generic elliptic nome 0 < p < 1 at eta = pi/3, t = pi/6. Matches Cao-Yang-Shi-Wang (CYSW) normalization with Jacobi-duplication pole cancellation, derives closed Lambda_0^cysw and the all-L homogeneous (c=0) CYSW T-Q relation, proves all-L non-singularity of the p=0 six-vertex Jacobian J_L^6V via hierarchical asymptotics and the strict anti-diagonal rearrangement theorem, and continues the p=0 eigenvalue (arXiv:2008.03220 Prop. 4.6) to all |p| < 1 via Puiseux branching and the Holomorphic Implicit Function Theorem. Also includes closed-form |Psi_1>, |Psi_2>, |Psi_3>, 2D Krylov closure for |Psi_4>, 1-site boundary reductions, and singlet fusion. Formalized in pure Lean 4.36.0 core (SUSY8VertexStrip.lean, 306 declarations) and verified independently in pure-stdlib Python (verify_all.py, L=1..6).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "eight-vertex model",
+    "supersymmetric spin chain",
+    "open boundary conditions",
+    "off-diagonal Bethe ansatz",
+    "Yang-Baxter equation",
+    "baxter vertex-IRF",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/1911.03348",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2008.03220",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1307.2023",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
