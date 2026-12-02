@@ -6,6 +6,14 @@ authors:
   - alias: "sntntHb"
 version: "1.0.0"
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24759057"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24759057"
+    description: "Version-specific Zenodo DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24759056"
+    description: "Concept Zenodo DOI (all versions)"
 repository-code: "https://github.com/sntntHb/susy-8v-strip-lean4"
 license: "MIT"
 keywords:
