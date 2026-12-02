@@ -1,5 +1,9 @@
 # Exact Inhomogeneous Eigenvalue of the Open Supersymmetric Eight-Vertex Strip Transfer Matrix (`ORB-PHYS-67`)
 
+[![Unsolved Science PR #3861](https://img.shields.io/badge/Unsolved%20Science-PR%20%233861-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3861)
+
+> **Unsolved Science PR**: [`Okidoki9903/unsolved-science#3861`](https://github.com/Okidoki9903/unsolved-science/pull/3861)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-67** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)) — proving **Conjecture 5.1** of Hagendorf and Liénardy ([`arXiv:1911.03348`](https://arxiv.org/abs/1911.03348)) for **all strip lengths** $`L \ge 1`$, **arbitrary inhomogeneities** $`u_1, \dots, u_L \in \mathbb{C}`$, and **generic elliptic nome** $`0 < p < 1`$ at $`\eta = \pi/3`$, $`t = \pi/6`$.
 
 ---
