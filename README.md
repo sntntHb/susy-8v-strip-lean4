@@ -1,5 +1,7 @@
 # Exact Inhomogeneous Eigenvalue of the Open Supersymmetric Eight-Vertex Strip Transfer Matrix (`ORB-PHYS-67`)
 
+[![Verify Lean 4](https://github.com/sntntHb/susy-8v-strip-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/susy-8v-strip-lean4/actions/workflows/verify.yml)
+
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24759056.svg)](https://doi.org/10.5281/zenodo.24759056)
 [![Version DOI (v1.0.0)](https://zenodo.org/badge/DOI/10.5281/zenodo.24759057.svg)](https://doi.org/10.5281/zenodo.24759057)
 [![Unsolved Science PR #3861](https://img.shields.io/badge/Unsolved%20Science-PR%20%233861%20(3%2F3%20CI%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3861)
